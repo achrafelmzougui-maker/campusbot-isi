@@ -6,7 +6,17 @@ Projet de Web sémantique du Master ISI, Kénitra, 2026–2027. Mohamed Laaribi,
 
 Un étudiant connaît son besoin, mais pas nécessairement le bâtiment à rejoindre. CampusBot interroge le graphe RDF pour trouver les lieux compatibles. Dijkstra choisit ensuite celui qui minimise la distance sur les passages ouverts dans les deux sens.
 
+## Carte géographique de Kénitra
+
+La vue **Carte** ouvre le campus avec 24 repères. Le bouton **Campus** cadre la zone. Toucher un repère pour choisir **Partir d’ici** ou **Aller ici**. La liste « Je cherche » permet de sélectionner un besoin du modèle RDF ou directement une destination. Le bouton Google Maps ouvre un autre calcul entre les deux coordonnées, avec une connexion internet.
+
+Le fichier `data/kenitra.json` est un extrait transformé de la [base OpenStreetMap](https://www.openstreetmap.org/way/452069378), © [les contributeurs OpenStreetMap](https://www.openstreetmap.org/copyright). La base géographique adaptée dans ce dépôt reste disponible sous [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Emprise demandée en longitude et latitude, de (−6,598, 34,236) à (−6,577, 34,253). Les coordonnées locales sont en mètres, orientées est et sud. Chaque repère conserve son identifiant OSM. La position d’une surface correspond au centre de son rectangle englobant.
+
+`web/geo.js` projette les repères sur les segments les plus proches de la composante principale des voies retenues. Il exécute Dijkstra dans le navigateur sur ces voies dans les deux sens, même en mode local. Les rues, dessertes et chemins sont issus des données cartographiques. Les accès explicitement privés ou interdits aux piétons sont exclus du routage selon leurs attributs. Les pointillés violets aux extrémités représentent des raccordements estimés en ligne droite, inclus dans la distance. Les accès réels, traversées et entrées restent à vérifier sur place. Les équipements et services du modèle RDF sont pédagogiques. La cantine est associée à la maison de l’étudiant pour les repas uniquement.
+
 ## Démonstration en une minute
+
+Ouvrir **Démo** ou **Graphe** pour retrouver les valeurs de la présentation. Ces deux onglets partagent un scénario distinct. Les fermetures et la désactivation de l’imprimante s’appliquent uniquement à ce scénario.
 
 1. Partir de l’Université Ibn Tofaïl et chercher un laboratoire informatique avec imprimante. Le trajet passe par Doctorat et rejoint Sciences en **536,4 m**.
 2. Ouvrir **Comprendre le calcul** puis **Voir les faits RDF**. Chimie et Sciences relèvent du département informatique. Seul Sciences déclare une imprimante.
@@ -16,7 +26,7 @@ Un étudiant connaît son besoin, mais pas nécessairement le bâtiment à rejoi
 
 On peut aussi toucher un lieu pour en partir ou un passage pour changer son état. Utiliser les boutons de zoom, faire glisser la carte ou la recentrer.
 
-## Données et limites
+## Données et limites du scénario de soutenance
 
 Plan pédagogique original, sans géolocalisation. Les 24 lieux, les affectations de services et les 32 passages forment un scénario simulé inspiré de la soutenance. Quatre lieux ne sont pas reliés. Les cinq poids marqués `demo` reproduisent les exemples arrondis du support, avec une précision au centimètre choisie pour la simulation. Les 27 autres poids sont fictifs. Aucune distance n’est certifiée sur le terrain. Les durées supposent 80 m/min et sont arrondies à la minute supérieure.
 
@@ -33,7 +43,7 @@ python -m pip install -r requirements.txt
 python campusbot.py
 ```
 
-Ouvrir [le serveur local](http://127.0.0.1:8000/). Le serveur exécute les requêtes SPARQL avec RDFLib et calcule chaque trajet à la demande. Les points d’accès sont `GET /api/carte`, `GET /api/catalogue` et `POST /api/itineraire`. Exemple de corps JSON pour simuler le détour.
+Ouvrir [le serveur local](http://127.0.0.1:8000/). Le serveur exécute les requêtes SPARQL avec RDFLib et calcule les trajets du scénario de soutenance à la demande. Les points d’accès sont `GET /api/carte`, `GET /api/catalogue` et `POST /api/itineraire`. Exemple de corps JSON pour simuler le détour.
 
 ```json
 {

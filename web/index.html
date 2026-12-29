@@ -8,11 +8,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%235c42ed'/%3E%3Cpath fill='white' d='M6 17 34 6 22 34 18 22Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="ui.css">
 </head>
-<body>
+<body class="geographic">
 <header>
   <div class="brand"><svg width="41" height="44" viewBox="0 0 44 48" aria-hidden="true"><path d="M22 47C18 42 2 30 2 21a20 20 0 1 1 40 0c0 10-15 21-20 26" fill="#6045ed"/><path d="m10 20 24-11-10 24-4-10Z" fill="#fff"/><path d="m20 23 14-14-10 24Z" fill="#cabfff"/></svg>Campus<span>Bot</span></div>
   <div class="uni"><b>Université Ibn Tofaïl</b><small>Kénitra, Maroc</small></div>
-  <nav><button id="about"><i data-i="info"></i>Le projet</button><button id="settings"><i data-i="sliders"></i>Simulation<span id="count"></span></button></nav>
+  <nav><button id="about" aria-label="Le projet"><i data-i="info"></i>Le projet</button><button id="settings"><i data-i="sliders"></i>Simulation<span id="count"></span></button></nav>
 </header>
 <main>
   <aside>
@@ -31,20 +31,23 @@
   </aside>
   <section class="atlas" aria-label="Plan du campus">
     <div class="float top">
-      <div class="switch"><button id="draw" aria-pressed="true"><i data-i="plan"></i>Plan</button><button id="graph" aria-pressed="false"><i data-i="nodes"></i>Graphe</button></div>
+      <div class="switch"><button id="geotab" aria-pressed="true"><i data-i="plan"></i>Carte</button><button id="draw" aria-pressed="false">Démo</button><button id="graph" aria-pressed="false"><i data-i="nodes"></i>Graphe</button></div>
+      <button id="overview" title="Vue de tout le campus"><i data-i="fit"></i>Campus</button>
       <button id="shortcut" aria-pressed="false"><i data-i="block"></i><span>Fermer e02</span></button>
     </div>
-    <div id="surface"><svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" role="group" aria-label="Plan schématique interactif du campus"></svg></div>
+    <div id="surface"><canvas id="kenitra" aria-label="Carte interactive du campus Ibn Tofaïl à Kénitra. Les lieux sont également accessibles par les menus de départ et de destination."></canvas><svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" role="group" aria-label="Plan schématique interactif du campus"></svg></div>
     <div class="float bottom">
+      <div id="sources"><b id="ruler"></b><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
       <div class="legend"><span><em></em>Trajet</span><span><em></em>Arrivée</span><span><em></em>Sans liaison</span></div>
       <div class="zoom"><button id="minus" aria-label="Dézoomer">−</button><button id="center" aria-label="Recentrer"><i data-i="fit"></i></button><button id="plus" aria-label="Zoomer">+</button></div>
     </div>
   </section>
 </main>
-<footer><span>Master ISI &nbsp; / &nbsp; Web sémantique</span><span>Plan schématique · Distances de démonstration</span></footer>
+<footer><span>Master ISI &nbsp; / &nbsp; Web sémantique</span><span id="modeLabel">Kénitra · Distances estimées</span></footer>
 <dialog id="modal" aria-labelledby="title"><div class="line"><h2 id="title"></h2><button id="close" aria-label="Fermer" class="square">×</button></div><div id="body"></div></dialog>
 <!--DONNEES-->
 <script src="trajet.js"></script>
 <script src="plan.js"></script>
+<script src="geo.js"></script>
 <script src="interface.js"></script>
 </body></html>

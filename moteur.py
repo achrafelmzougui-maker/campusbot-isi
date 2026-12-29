@@ -96,7 +96,8 @@ def faits(graphe):
     }
 
 def catalogue():
-    return dict(carte=CARTE, faits=faits(GRAPHES[True]), besoins={
+    return dict(geo=json.loads((BASE / "data/kenitra.json").read_text(encoding="utf8")),
+                carte=CARTE, faits=faits(GRAPHES[True]), besoins={
         k: dict(nom=titre, sparql=requete(k), avec=filtrer(k), sans=filtrer(k, False))
         for k, (titre, _) in BESOINS.items()
     })

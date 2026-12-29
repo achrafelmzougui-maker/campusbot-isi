@@ -82,3 +82,25 @@ for (const [depart,besoin,imprimante,passages_fermes,path,distance] of cas) {
 console.log(cas.length + " scénarios concordants");
 """
         subprocess.run(["node","-e",code], input=json.dumps([data,cas]).encode(), check=True)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js pour le routage géographique")
+    def test_carte_geographique(self):
+        geo = json.loads((BASE/"data/kenitra.json").read_text(encoding="utf8"))
+        self.assertEqual(len({p["osm"] for p in geo["places"]}), 24)
+        code = (BASE/"web/geo.js").read_text(encoding="utf8") + """
+const data=JSON.parse(require('fs').readFileSync(0,'utf8')), g=reseau(data);
+const results={};
+for(const a of Object.keys(g.marks)) {
+  for(const b of Object.keys(g.marks)) {
+    const r=g.route(a,[b]);
+    if(!r.dest || (a===b ? r.distance!==0 : r.distance<=0)) throw Error(a+' / '+b);
+    const sum=r.legs.reduce((n,l)=>n+l.m,r.first+r.last);
+    if(a!==b && Math.abs(sum-r.distance)>1e-4) throw Error('Longueur incohérente');
+    if(Math.abs(results[b+'>'+a]-r.distance)>1e-4) throw Error('Trajet asymétrique');
+    results[a+'>'+b]=r.distance;
+  }
+}
+if(Math.round(results['universite>sciences'])!==556) throw Error('Trajet initial à contrôler');
+console.log(Object.keys(results).length + ' couples de repères vérifiés');
+"""
+        subprocess.run(["node","-e",code], input=json.dumps(geo).encode(), check=True)

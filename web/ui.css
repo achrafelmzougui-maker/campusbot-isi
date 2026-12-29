@@ -134,3 +134,30 @@ summary{cursor:pointer;font-weight:600;color:var(--violet)}
  #shortcut i{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Fond vectoriel de Kénitra, distinct du scénario de soutenance */
+#kenitra{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+body:not(.geographic) :is(#kenitra,#overview,#sources),
+.geographic :is(#map,#shortcut,.legend){display:none}
+#sources{background:#ffffffed;display:flex;gap:12px;align-items:center;color:#444e62;font-size:11px;padding:9px 12px}
+#sources a{color:#405674;text-decoration:none}
+#ruler{font-size:10px;text-align:center;white-space:nowrap;border:solid currentColor;border-width:0 1px 2px;line-height:13px}
+#overview{font-size:13px;gap:6px;padding:12px}
+#overview i{color:var(--violet)}
+.footnote{display:block;color:#596580;font-size:12px;line-height:1.5;margin-top:15px}
+.external{display:inline-flex;align-items:center;gap:7px;margin-top:13px;color:#5639d4;font-size:13px;font-weight:600;text-decoration:none}
+.external:hover,#sources a:hover{text-decoration:underline}
+#body a{color:#5639d4}
+#body .pair{display:flex;gap:12px;flex-wrap:wrap}
+.pair button{background:#eeeaff;color:#4930c9;flex:1}
+#body .row b{white-space:nowrap}
+@media(max-width:1050px){
+ .switch button,#overview{font-size:12px;padding:9px 10px}
+}
+@media(max-width:590px){
+ .switch button{padding:8px;gap:3px}
+ #overview{padding:10px}
+ #overview i,#graph i,#geotab i{display:none}
+ #sources{padding:6px 8px;gap:7px;font-size:10px}
+}
+@media(max-width:355px){.switch button,#overview,#shortcut{padding:7px 6px;font-size:11px}}

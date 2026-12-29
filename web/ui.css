@@ -161,3 +161,31 @@ body:not(.geographic) :is(#kenitra,#overview,#sources),
  #sources{padding:6px 8px;gap:7px;font-size:10px}
 }
 @media(max-width:355px){.switch button,#overview,#shortcut{padding:7px 6px;font-size:11px}}
+
+/* Commandes de la caméra */
+.viewChoice,.orbit{display:flex;gap:2px;align-items:center;padding:4px}
+.viewChoice button{padding:8px 10px;border-radius:9px;font-size:13px}
+.viewChoice #overview{padding:8px 10px;border-right:1px solid #e5e8f2;border-radius:9px 0 0 9px}
+.viewChoice button[aria-pressed=true]{background:#5940e8;color:#fff}
+.orbit{position:absolute;right:19px;top:80px;flex-direction:column;background:white;border-radius:13px;box-shadow:0 2px 12px #334d6825;z-index:2}
+.orbit button{padding:0;width:37px;height:37px;font-size:23px}
+.orbit #pitch{font-size:13px;color:#5436e5;background:#f0edff;border-radius:9px}
+body:not(.geographic) :is(.viewChoice,.orbit),.atlas:not(.raised) .orbit{display:none}
+#explore{border:1px solid #d7d1fe;color:#5136cf;padding:9px 14px;font-size:13px;margin-top:14px;width:100%}
+#explore span{font-size:12px}
+@media(max-width:1040px){
+ .viewChoice #overview,.viewChoice button{padding:8px 7px;font-size:12px}
+ .viewChoice #overview i{display:none}
+}
+@media(max-width:590px){
+ .orbit{right:9px;top:59px}
+ .orbit button{height:31px;width:31px}
+ .viewChoice #overview,.viewChoice button{padding:8px 6px;font-size:12px}
+}
+@media(max-width:360px){
+ .viewChoice #overview,.viewChoice button{padding:7px 4px;font-size:11px}
+ .viewChoice,.switch{padding:3px}
+ .geographic .top{left:5px;right:5px}
+}
+
+.playIcon{display:inline-block;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}

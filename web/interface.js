@@ -70,8 +70,15 @@ async function run(){
       <div class="metric"><strong>${format(distance)}</strong><span class="badge"><i>${icon('walk')}</i>${Math.ceil(distance/80)} min</span></div>
       <div>${distance?`<div class="way">${origin.nom}</div><div class="leg">${via||'À pied'}</div>`:''}<div class="way">${target.nom}</div></div>
       <small class="footnote">${distance?'Pointillés · accès approximatifs. ':''}${key.startsWith('@')?'Entrées à vérifier sur place.':'Services simulés pour le projet.'}</small>
+      ${distance?'<button id="explore" type="button"><span class="playIcon"></span> Suivre le trajet</button>':''}
       <a class="external" href="${url}" rel="noopener" target="_blank">Ouvrir dans Google Maps ↗︎</a>`;
   }
+  $('answer').addEventListener('click',e=>{
+    if(e.target.closest('#explore')){
+      if(innerWidth<=900)frame.scrollIntoView({block:'center'});
+      campus.tour();
+    }
+  });
   function explainGeo(){
     const key=need.value,b=besoins[key];
     const {from,dest,first,last,legs,options}=trip;
@@ -90,12 +97,13 @@ async function run(){
     (i===2?campus.focusRoute():campus.zoom(i===0?1.35:1/1.35)):graphTools[i]());
   $('overview').onclick=()=>campus.focusRoute(true);
   function setMode(real,graph=false){
+    if(!real)campus.stop();
     if(physical!==real){
       saves[physical?'geo':'demo']=[start.value,need.value];physical=real;menus();
     }
     document.body.classList.toggle('geographic',real);
     frame.classList.toggle('net',graph);
-    $('modeLabel').textContent=real?'Kénitra · Distances estimées':'Scénario de soutenance · Distances simulées';
+    $('modeLabel').textContent=real?'Kénitra · Hauteurs et distances estimées':'Scénario de soutenance · Distances simulées';
     $('geotab').setAttribute('aria-pressed',real);
     $('draw').setAttribute('aria-pressed',!real&&!graph);
     $('graph').setAttribute('aria-pressed',graph);
@@ -199,7 +207,8 @@ async function run(){
   };
   $('about').onclick=()=>openBox('CampusBot',`
    <p>Université Ibn Tofaïl · Kénitra<br>Master ISI · Web sémantique · 2026–2027</p>
-   <h3>Carte de Kénitra</h3>
+   <h3>Campus de Kénitra en 3D</h3>
+   <p>Les bâtiments suivent les contours OpenStreetMap. Les hauteurs sont estimées et les façades sont illustratives. Les flèches font tourner la vue et le bouton en degrés règle l’inclinaison. La boussole remet le nord en haut. Sur ordinateur, faites glisser le bouton droit pour orienter la carte.</p>
    <p>Touchez un repère pour partir de ce lieu ou le choisir comme destination. Le bouton Campus affiche toute la zone. Vous pouvez aussi rechercher un service pédagogique ou sélectionner un bâtiment dans la liste.</p>
    <p>Le fond, les voies et les repères proviennent des <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a> sous licence ODbL. Le plan est disponible hors connexion. Les services sont simulés et les accès aux bâtiments sont approximatifs.</p>
    <h3>Démo et Graphe</h3><p>Choisissez un lieu de départ et un besoin. Touchez un bâtiment pour changer de départ, ou un passage pour le fermer et le rouvrir. Utilisez + et − pour zoomer et faites glisser le plan.</p>

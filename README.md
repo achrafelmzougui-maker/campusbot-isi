@@ -6,6 +6,12 @@ Projet de Web sémantique du Master ISI, Kénitra, 2026–2027. Mohamed Laaribi,
 
 Un étudiant connaît son besoin, mais pas nécessairement le bâtiment à rejoindre. CampusBot interroge le graphe RDF pour trouver les lieux compatibles. Dijkstra choisit ensuite celui qui minimise la distance sur les passages ouverts dans les deux sens.
 
+## Vue 3D
+
+La carte démarre en 3D. Les boutons **2D** et **3D** permettent de changer le rendu sans perdre le trajet. Les flèches font tourner la scène, la boussole aligne le nord et le bouton en degrés change l’inclinaison. Sur ordinateur, le glissement avec le bouton droit permet une rotation libre. Le bouton **Suivre le trajet** lance une visite animée. Un second clic arrête la visite.
+
+Le module `web/relief.js` construit des volumes par extrusion des 231 emprises de bâtiments de l’extrait OpenStreetMap. La caméra utilise une projection orthographique. Les hauteurs, déduites de la surface au sol par une règle illustrative, les ouvertures, les couleurs et la végétation en volume sont des approximations visuelles. Aucune hauteur n’est fournie pour ces bâtiments dans l’extrait. Le rendu ne modifie ni le graphe de circulation ni le calcul des distances.
+
 ## Carte géographique de Kénitra
 
 La vue **Carte** ouvre le campus avec 24 repères. Le bouton **Campus** cadre la zone. Toucher un repère pour choisir **Partir d’ici** ou **Aller ici**. La liste « Je cherche » permet de sélectionner un besoin du modèle RDF ou directement une destination. Le bouton Google Maps ouvre un autre calcul entre les deux coordonnées, avec une connexion internet.

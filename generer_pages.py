@@ -18,7 +18,7 @@ def generer():
     html = lire("index.html").replace('<link rel="stylesheet" href="ui.css">', '<style>'+lire("ui.css")+'</style>')
     contenu = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace("<!--DONNEES-->", '<script>window.CAMPUS='+contenu+'</script>')
-    for js in ["trajet.js", "plan.js", "geo.js", "interface.js"]:
+    for js in ["trajet.js", "plan.js", "relief.js", "geo.js", "interface.js"]:
         html = html.replace(f'<script src="{js}"></script>', '<script>'+lire(js)+'</script>')
     cible = BASE / "docs" / "index.html"
     cible.parent.mkdir(exist_ok=True)

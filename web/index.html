@@ -32,10 +32,20 @@
   <section class="atlas" aria-label="Plan du campus">
     <div class="float top">
       <div class="switch"><button id="geotab" aria-pressed="true"><i data-i="plan"></i>Carte</button><button id="draw" aria-pressed="false">Démo</button><button id="graph" aria-pressed="false"><i data-i="nodes"></i>Graphe</button></div>
-      <button id="overview" title="Vue de tout le campus"><i data-i="fit"></i>Campus</button>
+      <div class="viewChoice">
+        <button id="overview" title="Vue de tout le campus"><i data-i="fit"></i>Campus</button>
+        <button id="flatMode" aria-pressed="false">2D</button>
+        <button id="cityMode" aria-pressed="true">3D</button>
+      </div>
       <button id="shortcut" aria-pressed="false"><i data-i="block"></i><span>Fermer e02</span></button>
     </div>
     <div id="surface"><canvas id="kenitra" aria-label="Carte interactive du campus Ibn Tofaïl à Kénitra. Les lieux sont également accessibles par les menus de départ et de destination."></canvas><svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" role="group" aria-label="Plan schématique interactif du campus"></svg></div>
+    <div class="orbit" aria-label="Orientation de la carte">
+      <button id="north" title="Orienter au nord" aria-label="Orienter au nord"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 1 22 19 15 15 8 19Z" fill="#e75550"/><path d="M15 29 22 19 15 15 8 19Z" fill="#687595"/></svg></button>
+      <button id="leftSpin" title="Tourner à gauche" aria-label="Tourner à gauche">↶</button>
+      <button id="rightSpin" title="Tourner à droite" aria-label="Tourner à droite">↷</button>
+      <button id="pitch" title="Changer l’inclinaison" aria-label="Changer l’inclinaison">52°</button>
+    </div>
     <div class="float bottom">
       <div id="sources"><b id="ruler"></b><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
       <div class="legend"><span><em></em>Trajet</span><span><em></em>Arrivée</span><span><em></em>Sans liaison</span></div>
@@ -43,11 +53,12 @@
     </div>
   </section>
 </main>
-<footer><span>Master ISI &nbsp; / &nbsp; Web sémantique</span><span id="modeLabel">Kénitra · Distances estimées</span></footer>
+<footer><span>Master ISI &nbsp; / &nbsp; Web sémantique</span><span id="modeLabel">Kénitra · Hauteurs et distances estimées</span></footer>
 <dialog id="modal" aria-labelledby="title"><div class="line"><h2 id="title"></h2><button id="close" aria-label="Fermer" class="square">×</button></div><div id="body"></div></dialog>
 <!--DONNEES-->
 <script src="trajet.js"></script>
 <script src="plan.js"></script>
+<script src="relief.js"></script>
 <script src="geo.js"></script>
 <script src="interface.js"></script>
 </body></html>

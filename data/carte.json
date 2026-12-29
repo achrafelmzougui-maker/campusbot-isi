@@ -1,0 +1,422 @@
+{
+  "lieux": [
+    {
+      "id": "residence",
+      "nom": "Résidence universitaire",
+      "court": "Résidence",
+      "style": "dorm",
+      "x": 155,
+      "y": 158
+    },
+    {
+      "id": "cafe",
+      "nom": "Cafétéria du campus",
+      "court": "Cafétéria",
+      "style": "cafe",
+      "x": 335,
+      "y": 158
+    },
+    {
+      "id": "bibliotheque",
+      "nom": "Bibliothèque universitaire",
+      "court": "Bibliothèque",
+      "style": "book",
+      "x": 515,
+      "y": 158
+    },
+    {
+      "id": "sports",
+      "nom": "Terrain de sport",
+      "court": "Stade",
+      "style": "field",
+      "x": 695,
+      "y": 158
+    },
+    {
+      "id": "infirmerie",
+      "nom": "Infirmerie universitaire",
+      "court": "Infirmerie",
+      "style": "health",
+      "x": 875,
+      "y": 158
+    },
+    {
+      "id": "formation",
+      "nom": "Centre de formation continue",
+      "court": "Formation",
+      "style": "hall",
+      "x": 115,
+      "y": 306
+    },
+    {
+      "id": "chimie",
+      "nom": "École de chimie",
+      "court": "Chimie",
+      "style": "lab",
+      "x": 295,
+      "y": 306
+    },
+    {
+      "id": "sciences",
+      "nom": "Faculté des sciences",
+      "court": "Sciences",
+      "style": "science",
+      "x": 475,
+      "y": 306
+    },
+    {
+      "id": "vie_etudiante",
+      "nom": "Maison de l’étudiant",
+      "court": "Vie étudiante",
+      "style": "cafe",
+      "x": 655,
+      "y": 306
+    },
+    {
+      "id": "gymnase",
+      "nom": "Gymnase universitaire",
+      "court": "Gymnase",
+      "style": "gym",
+      "x": 835,
+      "y": 306
+    },
+    {
+      "id": "universite",
+      "nom": "Université Ibn Tofaïl",
+      "court": "Université",
+      "style": "gate",
+      "x": 155,
+      "y": 454
+    },
+    {
+      "id": "doctorat",
+      "nom": "Centre des études doctorales",
+      "court": "Doctorat",
+      "style": "hall",
+      "x": 335,
+      "y": 454
+    },
+    {
+      "id": "lettres",
+      "nom": "Faculté des lettres",
+      "court": "Lettres",
+      "style": "book",
+      "x": 515,
+      "y": 454
+    },
+    {
+      "id": "amphi",
+      "nom": "Grand amphithéâtre",
+      "court": "Amphi",
+      "style": "gym",
+      "x": 695,
+      "y": 454
+    },
+    {
+      "id": "scolarite",
+      "nom": "Service de scolarité",
+      "court": "Scolarité",
+      "style": "office",
+      "x": 875,
+      "y": 454
+    },
+    {
+      "id": "arret",
+      "nom": "Arrêt de bus",
+      "court": "Arrêt de bus",
+      "style": "bus",
+      "x": 115,
+      "y": 602
+    },
+    {
+      "id": "presidence",
+      "nom": "Présidence de l’université",
+      "court": "Présidence",
+      "style": "office",
+      "x": 295,
+      "y": 602
+    },
+    {
+      "id": "economie",
+      "nom": "Faculté d’économie",
+      "court": "Économie",
+      "style": "dorm",
+      "x": 475,
+      "y": 602
+    },
+    {
+      "id": "ensa",
+      "nom": "École nationale des sciences appliquées",
+      "court": "ENSA",
+      "style": "lab",
+      "x": 655,
+      "y": 602
+    },
+    {
+      "id": "droit",
+      "nom": "Faculté de droit",
+      "court": "Droit",
+      "style": "hall",
+      "x": 835,
+      "y": 602
+    },
+    {
+      "id": "medecine",
+      "nom": "Faculté de médecine",
+      "court": "Médecine",
+      "style": "health",
+      "x": 200,
+      "y": 673
+    },
+    {
+      "id": "commerce",
+      "nom": "École de commerce",
+      "court": "Commerce",
+      "style": "office",
+      "x": 400,
+      "y": 673
+    },
+    {
+      "id": "technologie",
+      "nom": "École de technologie",
+      "court": "Technologie",
+      "style": "lab",
+      "x": 600,
+      "y": 673
+    },
+    {
+      "id": "education",
+      "nom": "École d’éducation",
+      "court": "Éducation",
+      "style": "book",
+      "x": 800,
+      "y": 673
+    }
+  ],
+  "passages": [
+    {
+      "id": "p01",
+      "de": "residence",
+      "vers": "cafe",
+      "m": 155,
+      "source": "simulation"
+    },
+    {
+      "id": "p02",
+      "de": "cafe",
+      "vers": "bibliotheque",
+      "m": 146,
+      "source": "simulation"
+    },
+    {
+      "id": "p03",
+      "de": "bibliotheque",
+      "vers": "sports",
+      "m": 245,
+      "source": "simulation"
+    },
+    {
+      "id": "p04",
+      "de": "sports",
+      "vers": "infirmerie",
+      "m": 116,
+      "source": "simulation"
+    },
+    {
+      "id": "p05",
+      "de": "formation",
+      "vers": "chimie",
+      "m": 199.44,
+      "source": "demo"
+    },
+    {
+      "id": "p06",
+      "de": "chimie",
+      "vers": "sciences",
+      "m": 265.02,
+      "source": "demo"
+    },
+    {
+      "id": "p07",
+      "de": "sciences",
+      "vers": "vie_etudiante",
+      "m": 184,
+      "source": "simulation"
+    },
+    {
+      "id": "p08",
+      "de": "vie_etudiante",
+      "vers": "gymnase",
+      "m": 216,
+      "source": "simulation"
+    },
+    {
+      "id": "p09",
+      "de": "universite",
+      "vers": "doctorat",
+      "m": 116.41,
+      "source": "demo"
+    },
+    {
+      "id": "p10",
+      "de": "doctorat",
+      "vers": "lettres",
+      "m": 418,
+      "source": "simulation"
+    },
+    {
+      "id": "p11",
+      "de": "lettres",
+      "vers": "amphi",
+      "m": 183,
+      "source": "simulation"
+    },
+    {
+      "id": "p12",
+      "de": "amphi",
+      "vers": "scolarite",
+      "m": 140,
+      "source": "simulation"
+    },
+    {
+      "id": "p13",
+      "de": "arret",
+      "vers": "presidence",
+      "m": 195,
+      "source": "simulation"
+    },
+    {
+      "id": "p14",
+      "de": "presidence",
+      "vers": "economie",
+      "m": 182,
+      "source": "simulation"
+    },
+    {
+      "id": "p15",
+      "de": "economie",
+      "vers": "ensa",
+      "m": 204,
+      "source": "simulation"
+    },
+    {
+      "id": "p16",
+      "de": "ensa",
+      "vers": "droit",
+      "m": 109,
+      "source": "simulation"
+    },
+    {
+      "id": "p17",
+      "de": "residence",
+      "vers": "formation",
+      "m": 264,
+      "source": "simulation"
+    },
+    {
+      "id": "p18",
+      "de": "cafe",
+      "vers": "chimie",
+      "m": 150,
+      "source": "simulation"
+    },
+    {
+      "id": "p19",
+      "de": "bibliotheque",
+      "vers": "sciences",
+      "m": 181,
+      "source": "simulation"
+    },
+    {
+      "id": "p20",
+      "de": "sports",
+      "vers": "vie_etudiante",
+      "m": 190,
+      "source": "simulation"
+    },
+    {
+      "id": "p21",
+      "de": "infirmerie",
+      "vers": "gymnase",
+      "m": 205,
+      "source": "simulation"
+    },
+    {
+      "id": "e01",
+      "de": "formation",
+      "vers": "universite",
+      "m": 350,
+      "source": "demo"
+    },
+    {
+      "id": "p23",
+      "de": "chimie",
+      "vers": "doctorat",
+      "m": 480,
+      "source": "simulation"
+    },
+    {
+      "id": "p24",
+      "de": "sciences",
+      "vers": "lettres",
+      "m": 310,
+      "source": "simulation"
+    },
+    {
+      "id": "p25",
+      "de": "vie_etudiante",
+      "vers": "amphi",
+      "m": 184,
+      "source": "simulation"
+    },
+    {
+      "id": "p26",
+      "de": "gymnase",
+      "vers": "scolarite",
+      "m": 168,
+      "source": "simulation"
+    },
+    {
+      "id": "p27",
+      "de": "universite",
+      "vers": "arret",
+      "m": 180,
+      "source": "simulation"
+    },
+    {
+      "id": "p28",
+      "de": "doctorat",
+      "vers": "presidence",
+      "m": 193,
+      "source": "simulation"
+    },
+    {
+      "id": "p29",
+      "de": "lettres",
+      "vers": "economie",
+      "m": 206,
+      "source": "simulation"
+    },
+    {
+      "id": "p30",
+      "de": "amphi",
+      "vers": "ensa",
+      "m": 123,
+      "source": "simulation"
+    },
+    {
+      "id": "p31",
+      "de": "scolarite",
+      "vers": "droit",
+      "m": 147,
+      "source": "simulation"
+    },
+    {
+      "id": "e02",
+      "de": "doctorat",
+      "vers": "sciences",
+      "m": 420,
+      "source": "demo"
+    }
+  ]
+}

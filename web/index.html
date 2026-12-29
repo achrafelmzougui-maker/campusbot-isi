@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>CampusBot • Université Ibn Tofaïl</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%235c42ed'/%3E%3Cpath fill='white' d='M6 17 34 6 22 34 18 22Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="41" height="44" viewBox="0 0 44 48" aria-hidden="true"><path d="M22 47C18 42 2 30 2 21a20 20 0 1 1 40 0c0 10-15 21-20 26" fill="#6045ed"/><path d="m10 20 24-11-10 24-4-10Z" fill="#fff"/><path d="m20 23 14-14-10 24Z" fill="#cabfff"/></svg>Campus<span>Bot</span></div>
+  <div class="uni"><b>Université Ibn Tofaïl</b><small>Kénitra, Maroc</small></div>
+  <nav><button id="about"><i data-i="info"></i>Le projet</button><button id="settings"><i data-i="sliders"></i>Simulation<span id="count"></span></button></nav>
+</header>
+<main>
+  <aside>
+    <section class="form">
+      <div class="line"><h1>Mon itinéraire</h1><button class="square" id="reset" title="Réinitialiser" aria-label="Réinitialiser"><i data-i="undo"></i></button></div>
+      <label for="start">Point de départ</label>
+      <div class="input"><i data-i="target"></i><select id="start"></select><i data-i="down"></i></div>
+      <label for="need">Je cherche</label>
+      <div class="input"><i data-i="search"></i><select id="need"></select><i data-i="down"></i></div>
+      <button class="primary" id="go"><i data-i="go"></i>Voir le trajet</button>
+    </section>
+    <section class="result">
+      <div id="answer" role="status" aria-live="polite">Préparation du plan…</div>
+      <button id="explain"><i data-i="nodes"></i>Comprendre le calcul<i data-i="right"></i></button>
+    </section>
+  </aside>
+  <section class="atlas" aria-label="Plan du campus">
+    <div class="float top">
+      <div class="switch"><button id="draw" aria-pressed="true"><i data-i="plan"></i>Plan</button><button id="graph" aria-pressed="false"><i data-i="nodes"></i>Graphe</button></div>
+      <button id="shortcut" aria-pressed="false"><i data-i="block"></i><span>Fermer e02</span></button>
+    </div>
+    <div id="surface"><svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" role="group" aria-label="Plan schématique interactif du campus"></svg></div>
+    <div class="float bottom">
+      <div class="legend"><span><em></em>Trajet</span><span><em></em>Arrivée</span><span><em></em>Sans liaison</span></div>
+      <div class="zoom"><button id="minus" aria-label="Dézoomer">−</button><button id="center" aria-label="Recentrer"><i data-i="fit"></i></button><button id="plus" aria-label="Zoomer">+</button></div>
+    </div>
+  </section>
+</main>
+<footer><span>Master ISI &nbsp; / &nbsp; Web sémantique</span><span>Plan schématique · Distances de démonstration</span></footer>
+<dialog id="modal" aria-labelledby="title"><div class="line"><h2 id="title"></h2><button id="close" aria-label="Fermer" class="square">×</button></div><div id="body"></div></dialog>
+<!--DONNEES-->
+<script src="trajet.js"></script>
+<script src="plan.js"></script>
+<script src="interface.js"></script>
+</body></html>

@@ -1,0 +1,83 @@
+@prefix : <https://exemple.org/campus/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:DepartementInformatique a :Departement .
+:Imprimante1 a :Imprimante .
+:Logement a :Service .
+:Repas a :Service .
+:Revision a :Service .
+:Sport a :Service .
+:Soins a :Service .
+:Conference a :Service .
+:Transport a :Service .
+:Scolarite a :Service .
+
+:residence a :Lieu ;
+    rdfs:label "Résidence universitaire"@fr ;
+    :proposeService :Logement .
+:cafe a :Lieu ;
+    rdfs:label "Cafétéria du campus"@fr ;
+    :proposeService :Repas .
+:bibliotheque a :Lieu ;
+    rdfs:label "Bibliothèque universitaire"@fr ;
+    :proposeService :Revision .
+:sports a :Lieu ;
+    rdfs:label "Terrain de sport"@fr ;
+    :proposeService :Sport .
+:infirmerie a :Lieu ;
+    rdfs:label "Infirmerie universitaire"@fr ;
+    :proposeService :Soins .
+:formation a :Lieu ;
+    rdfs:label "Centre de formation continue"@fr ;
+    :proposeService :Conference .
+:chimie a :Lieu, :Laboratoire ;
+    rdfs:label "École de chimie"@fr ;
+    :appartientA :DepartementInformatique .
+:sciences a :Lieu, :Laboratoire ;
+    rdfs:label "Faculté des sciences"@fr ;
+    :appartientA :DepartementInformatique ;
+    :contient :Imprimante1 .
+:vie_etudiante a :Lieu ;
+    rdfs:label "Maison de l’étudiant"@fr ;
+    :proposeService :Repas, :Revision .
+:gymnase a :Lieu ;
+    rdfs:label "Gymnase universitaire"@fr ;
+    :proposeService :Sport .
+:universite a :Lieu ;
+    rdfs:label "Université Ibn Tofaïl"@fr ;
+    :proposeService :Transport .
+:doctorat a :Lieu ;
+    rdfs:label "Centre des études doctorales"@fr ;
+    :proposeService :Scolarite .
+:lettres a :Lieu ;
+    rdfs:label "Faculté des lettres"@fr ;
+    :proposeService :Revision .
+:amphi a :Lieu ;
+    rdfs:label "Grand amphithéâtre"@fr ;
+    :proposeService :Conference .
+:scolarite a :Lieu ;
+    rdfs:label "Service de scolarité"@fr ;
+    :proposeService :Scolarite .
+:arret a :Lieu ;
+    rdfs:label "Arrêt de bus"@fr ;
+    :proposeService :Transport .
+:presidence a :Lieu ;
+    rdfs:label "Présidence de l’université"@fr .
+:economie a :Lieu ;
+    rdfs:label "Faculté d’économie"@fr ;
+    :proposeService :Scolarite .
+:ensa a :Lieu ;
+    rdfs:label "École nationale des sciences appliquées"@fr ;
+    :proposeService :Revision .
+:droit a :Lieu ;
+    rdfs:label "Faculté de droit"@fr ;
+    :proposeService :Conference .
+:medecine a :Lieu ;
+    rdfs:label "Faculté de médecine"@fr .
+:commerce a :Lieu ;
+    rdfs:label "École de commerce"@fr .
+:technologie a :Lieu ;
+    rdfs:label "École de technologie"@fr .
+:education a :Lieu ;
+    rdfs:label "École d’éducation"@fr .
+

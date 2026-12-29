@@ -51,27 +51,124 @@ async function run(){
     const p=geoNames[id];
     openBox(p.nom,`<p>Repère du campus · Kénitra</p><p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/${p.osm}">Voir sur OpenStreetMap ↗</a></p>
       <div class="pair"><button id="departHere">Partir d’ici</button><button id="goHere">Aller ici</button></div>`);
-    $('departHere').onclick=()=>{modal.close();start.value=id;update()};
+    $('departHere').onclick=()=>{modal.close();stopGPS();start.value=id;update()};
     $('goHere').onclick=()=>{modal.close();need.value='@'+id;update()};
   }
-  function geoRoute(){
-    const from=start.value, key=need.value;
+  const locate=$('locate'),info=$('gpsInfo');
+  let tracking=null;
+  function statusGPS(message,live=false){
+    info.classList.toggle('live',live);
+    info.textContent=message;
+  }
+  function stopGPS(message=''){
+    const session=tracking;
+    tracking=null;
+    if(session){
+      clearTimeout(session.expiry);
+      if(session.watch!=null)navigator.geolocation.clearWatch(session.watch);
+      if(start.value==='gps')start.value=session.manual;
+      session.option.remove();
+      campus.clearGPS();
+      locate.setAttribute('aria-pressed','false');
+      locate.querySelector('span').textContent='Ma position';
+    }
+    statusGPS(message);
+  }
+  function waitGPS(message,outside=false){
+    tracking.outside=outside;
+    tracking.fix=null;
+    trip=null;
+    campus.clearGPS();
+    statusGPS(message);
+    $('explain').disabled=true;
+    if(outside){showOutside();return}
+    $('answer').innerHTML='<h2>En attente du signal</h2><p>Le trajet apparaîtra dès que votre position sera assez précise sur le campus. Pour partir d’un autre lieu, choisissez-le dans la liste.</p>';
+  }
+  function showOutside(){
+    const ids=targets(need.value);
+    const target=ids.length===1?geoNames[ids[0]]:geoNames.universite;
+    const url='https://www.google.com/maps/dir/?api=1&destination='+coords(target)+'&travelmode=walking';
+    $('answer').innerHTML=`<h2>Hors du réseau du campus</h2>
+      <p>Choisissez un départ sur la carte ou ouvrez Google Maps pour rejoindre le lieu ci-dessous. Seule la destination est transmise.</p>
+      <a class="external" href="${url}" rel="noopener noreferrer" target="_blank">${target.nom} · Google Maps ↗</a>`;
+  }
+  function startGPS(){
+    if(!window.isSecureContext||!navigator.geolocation){
+      statusGPS('Localisation indisponible. Ouvrez la carte en HTTPS dans votre navigateur.');
+      return;
+    }
+    const option=new Option('Ma position · en direct','gps');
+    const session=tracking={manual:start.value,option,fix:null};
+    start.add(option,0);start.value='gps';
+    locate.setAttribute('aria-pressed','true');
+    locate.querySelector('span').textContent='Arrêter le suivi';
+    waitGPS('Autorisez la localisation. Votre position reste dans le navigateur.');
+    const fail=message=>{stopGPS(message);update()};
+    function receive({coords,timestamp}){
+      if(tracking!==session)return;
+      const {latitude:lat,longitude:lon,accuracy}=coords;
+      const age=Math.max(0,Date.now()-timestamp);
+      clearTimeout(session.expiry);
+      if(![lat,lon,accuracy,age].every(Number.isFinite)||age>=60000||accuracy<0){
+        waitGPS('Position expirée. Recherche d’un nouveau signal…');return;
+      }
+      if(accuracy>100){
+        waitGPS('Précision insuffisante (± '+format(accuracy)+'). Activez la position précise.');return;
+      }
+      if(lat<34.236||lat>34.253||lon< -6.598||lon> -6.577){
+        waitGPS('Hors zone. Le suivi couvre uniquement le campus de Kénitra et ses abords.',true);return;
+      }
+      const first=!session.fix;
+      session.fix={id:'gps',nom:'Ma position',accuracy,
+        x:(lon-geo.origin[1])*geo.metresPerDegree[1],
+        y:(geo.origin[0]-lat)*geo.metresPerDegree[0]};
+      statusGPS('En direct · ± '+format(accuracy)+' · '+new Date(timestamp).toLocaleTimeString('fr-FR'),true);
+      session.expiry=setTimeout(()=>{
+        if(tracking===session)waitGPS('Dernière position trop ancienne. Recherche du signal…');
+      },60000-age);
+      update(first);
+    }
+    function error(e){
+      if(tracking!==session)return;
+      if(e.code===1)fail('Accès refusé. Autorisez la localisation dans votre navigateur puis réessayez.');
+      else if(!session.fix)waitGPS('Signal indisponible. Vérifiez la localisation de votre appareil. Nouvelle tentative en cours…');
+    }
+    try{
+      session.watch=navigator.geolocation.watchPosition(receive,error,
+        {enableHighAccuracy:true,maximumAge:0,timeout:20000});
+    }catch{fail('Localisation indisponible sur cet appareil.')}
+  }
+  locate.onclick=()=>{
+    if(tracking){stopGPS();update()}
+    else if(physical)startGPS();
+  };
+  window.addEventListener('pagehide',()=>{if(tracking){stopGPS();update()}});
+
+  function targets(key){
     // La cantine n’est associée à la maison de l’étudiant que pour les repas.
-    const ids=key.startsWith('@')?[key.slice(1)]:besoins[key].avec.filter(k=>geoNames[k] && !(key==='revision' && k==='vie_etudiante'));
-    trip=campus.compute(from,ids);
+    return key.startsWith('@')?[key.slice(1)]:besoins[key].avec.filter(k=>geoNames[k] && !(key==='revision' && k==='vie_etudiante'));
+  }
+  function geoRoute(recenter){
+    if(tracking&&!tracking.fix){
+      if(tracking.outside)showOutside();
+      return;
+    }
+    const from=start.value,key=need.value,ids=targets(key);
+    trip=campus.compute(from,ids,tracking?.fix,recenter);
+    if(!trip){waitGPS('Position trop éloignée des voies du campus. Rapprochez-vous du réseau cartographié.',true);return}
     const {dest,distance,legs}=trip;
     $('explain').disabled=false;
     if(!dest){$('answer').innerHTML='<h2>Trajet indisponible</h2><p>Aucun candidat relié dans cet extrait.</p>';return}
     const origin=geoNames[from],target=geoNames[dest];
-    const url=from===dest?'https://www.google.com/maps/search/?api=1&query='+coords(target):
+    const url=(tracking||from===dest)?'https://www.google.com/maps/search/?api=1&query='+coords(target):
       'https://www.google.com/maps/dir/?api=1&origin='+coords(origin)+'&destination='+coords(target)+'&travelmode=walking';
     const via=[...new Set(legs.filter(l=>l.m>=10).map(l=>l.road))].slice(0,2).join(' · ');
     $('answer').innerHTML=`<span class="eyebrow">${distance?'Trajet à pied estimé':'Vous êtes déjà sur place'}</span>
       <div class="metric"><strong>${format(distance)}</strong><span class="badge"><i>${icon('walk')}</i>${Math.ceil(distance/80)} min</span></div>
       <div>${distance?`<div class="way">${origin.nom}</div><div class="leg">${via||'À pied'}</div>`:''}<div class="way">${target.nom}</div></div>
       <small class="footnote">${distance?'Pointillés · accès approximatifs. ':''}${key.startsWith('@')?'Entrées à vérifier sur place.':'Services simulés pour le projet.'}</small>
-      ${distance?'<button id="explore" type="button"><span class="playIcon"></span> Suivre le trajet</button>':''}
-      <a class="external" href="${url}" rel="noopener" target="_blank">Ouvrir dans Google Maps ↗︎</a>`;
+      ${distance&&!tracking?'<button id="explore" type="button"><span class="playIcon"></span> Suivre le trajet</button>':''}
+      <a class="external" href="${url}" rel="noopener" target="_blank">${tracking?'Voir la destination dans':'Ouvrir dans'} Google Maps ↗︎</a>`;
   }
   $('answer').addEventListener('click',e=>{
     if(e.target.closest('#explore')){
@@ -97,7 +194,7 @@ async function run(){
     (i===2?campus.focusRoute():campus.zoom(i===0?1.35:1/1.35)):graphTools[i]());
   $('overview').onclick=()=>campus.focusRoute(true);
   function setMode(real,graph=false){
-    if(!real)campus.stop();
+    if(!real){stopGPS();campus.stop()}
     if(physical!==real){
       saves[physical?'geo':'demo']=[start.value,need.value];physical=real;menus();
     }
@@ -124,7 +221,7 @@ async function run(){
     const id=++seq;
     if(physical){
       $('count').textContent='';
-      geoRoute();
+      geoRoute(recenter);
       return;
     }
     const req={depart:start.value,besoin:need.value,passages_fermes:[...closed],imprimante:printer};
@@ -152,14 +249,15 @@ async function run(){
     }
   }
   function toggle(id){if(closed.has(id)) closed.delete(id);else closed.add(id);return update(false)}
-  start.onchange=need.onchange=()=>update();
+  start.onchange=()=>{stopGPS();update()};
+  need.onchange=()=>update();
   $('go').onclick=async()=>{
     await update();
     if(innerWidth<=900) frame.scrollIntoView({behavior:'smooth',block:'start'});
     else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
       $('answer').animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:350});
   };
-  $('reset').onclick=()=>{start.value='universite';need.selectedIndex=0;printer=true;closed.clear();setMode(physical,net)};
+  $('reset').onclick=()=>{stopGPS();start.value='universite';need.selectedIndex=0;printer=true;closed.clear();setMode(physical,net)};
   $('geotab').onclick=()=>setMode(true);
   $('draw').onclick=()=>setMode(false);
   $('graph').onclick=()=>setMode(false,true);
@@ -211,6 +309,9 @@ async function run(){
    <p>Les bâtiments suivent les contours OpenStreetMap. Les hauteurs sont estimées et les façades sont illustratives. Les flèches font tourner la vue et le bouton en degrés règle l’inclinaison. La boussole remet le nord en haut. Sur ordinateur, faites glisser le bouton droit pour orienter la carte.</p>
    <p>Touchez un repère pour partir de ce lieu ou le choisir comme destination. Le bouton Campus affiche toute la zone. Vous pouvez aussi rechercher un service pédagogique ou sélectionner un bâtiment dans la liste.</p>
    <p>Le fond, les voies et les repères proviennent des <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a> sous licence ODbL. Le plan est disponible hors connexion. Les services sont simulés et les accès aux bâtiments sont approximatifs.</p>
+   <h3>Ma position</h3>
+   <p>Autorisez la localisation pour partir du point bleu. Le cercle indique la précision estimée. La carte recalcule le trajet sur votre appareil à chaque nouvelle position exploitable. CampusBot ne conserve aucun historique et ne transmet pas vos coordonnées. En suivi, le lien Google Maps ouvre uniquement la destination.</p>
+   <p>Le suivi est limité aux abords du campus. Pour le couper, touchez Arrêter le suivi, choisissez un autre départ ou quittez la carte.</p>
    <h3>Démo et Graphe</h3><p>Choisissez un lieu de départ et un besoin. Touchez un bâtiment pour changer de départ, ou un passage pour le fermer et le rouvrir. Utilisez + et − pour zoomer et faites glisser le plan.</p>
    <h3>Reproduire la démonstration</h3><p>Choisissez Graphe, puis réinitialisez l’itinéraire. Fermez e02 entre Doctorat et Sciences pour comparer les deux chemins. Dans Simulation, désactivez ensuite l’imprimante et observez le résultat SPARQL.</p>
    <h3>Portée du modèle</h3><p>24 lieux, 32 liaisons et 12 besoins. Les quatre lieux en pointillés restent sans liaison. Seul le schéma de démonstration est fictif. Cinq distances reproduisent l’exemple de la soutenance, les autres sont simulées. Ce prototype ne fournit pas de guidage réel.</p>

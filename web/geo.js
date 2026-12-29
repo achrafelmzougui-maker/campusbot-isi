@@ -156,6 +156,10 @@ function campusMap(geo,choose) {
   }
   function overprint(){
     const reserved=[[0,0,W,66],[0,H-52,W,H]];
+    if(marks.gps){
+      const [x,y]=xy(pos(marks.gps));
+      reserved.push([x-14,y-14,x+14,y+14]);
+    }
     if(pitch)reserved.push([W-67,65,W,253]);
     const free=([l,t,r,b])=>l>1&&r<W-1&&t>2&&b<H-2&&!reserved.some(([a,c,d,e])=>r>a&&l<d&&b>c&&t<e);
     hit=[];
@@ -246,7 +250,18 @@ function campusMap(geo,choose) {
         stroke(part,'#fff',6);stroke(part,'#5541c9',3.5,[2,6])
       }
     }
+    if(marks.gps){
+      const [x,y]=xy(pos(marks.gps)),radius=z*marks.gps.accuracy;
+      ctx.beginPath();ctx.ellipse(x,y,radius,radius*Math.cos(pitch),0,0,2*Math.PI);
+      ctx.fillStyle='#1473ff29';ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle='#1473ff88';ctx.stroke();
+    }
     overprint();
+    if(marks.gps){
+      const [x,y]=xy(pos(marks.gps));
+      ctx.save();ctx.shadowColor='#1059ab66';ctx.shadowBlur=7;
+      ctx.beginPath();ctx.arc(x,y,9,0,2*Math.PI);ctx.fillStyle='#096aff';ctx.fill();
+      ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();ctx.restore();
+    }
     if(progress){
       const [x,y]=xy(progress);
       ctx.beginPath();ctx.arc(x,y,19,0,7);ctx.fillStyle='#4635ec38';ctx.fill();
@@ -288,6 +303,7 @@ function campusMap(geo,choose) {
     motion=requestAnimationFrame(step);
   }
   function focusRoute(all=false){
+    if(!trip?.from)all=true;
     stop();whole=all;
     if(!trip||!canvas.clientWidth)return;
     W=canvas.clientWidth;H=canvas.clientHeight;
@@ -344,5 +360,26 @@ function campusMap(geo,choose) {
   canvas.onpointercancel=e=>pointers.delete(e.pointerId);
   canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-Math.sign(e.deltaY)*.2),...local(e))},{passive:false});
   new ResizeObserver(()=>{const s=canvas.clientWidth+'x'+canvas.clientHeight;if(lastSize!==s){lastSize=s;focusRoute()}}).observe(canvas);
-  return {marks,zoom,focusRoute,stop,tour,compute(from,ids){trip=route(from,ids);focusRoute();return trip}};
+  function clearGPS(){
+    delete marks.gps;
+    trip={from:null,dest:null,points:[],options:[]};
+    focusRoute(true);
+  }
+  function compute(from,ids,fix=null,recenter=true){
+    if(fix){
+      // Un nouveau graphe temporaire évite de cumuler les anciens points GPS.
+      const previous=trip?.dest;
+      trip=reseau({...geo,places:[...geo.places,fix]}).route(fix.id,ids);
+      if(trip.first>120){clearGPS();return null}
+      marks.gps=fix;
+      const [x,y]=xy(pos(fix));
+      if(previous!==trip.dest||x<28||x>W-65||y<78||y>H-58)recenter=true;
+    }else{
+      delete marks.gps;
+      trip=route(from,ids);
+    }
+    if(recenter)focusRoute();else redraw();
+    return trip;
+  }
+  return {marks,zoom,focusRoute,stop,tour,compute,clearGPS};
 }

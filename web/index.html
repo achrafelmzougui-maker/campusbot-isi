@@ -18,8 +18,11 @@
   <aside>
     <section class="form">
       <div class="line"><h1>Mon itinéraire</h1><button class="square" id="reset" title="Réinitialiser" aria-label="Réinitialiser"><i data-i="undo"></i></button></div>
-      <label for="start">Point de départ</label>
+      <div class="startRow"><label for="start">Point de départ</label>
+        <button type="button" id="locate" aria-pressed="false" title="Suivre ma position sur cet appareil"><i data-i="target"></i><span>Ma position</span></button>
+      </div>
       <div class="input"><i data-i="target"></i><select id="start"></select><i data-i="down"></i></div>
+      <div id="gpsInfo" role="status" aria-atomic="true"></div>
       <label for="need">Je cherche</label>
       <div class="input"><i data-i="search"></i><select id="need"></select><i data-i="down"></i></div>
       <button class="primary" id="go"><i data-i="go"></i>Voir le trajet</button>

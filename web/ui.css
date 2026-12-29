@@ -189,3 +189,15 @@ body:not(.geographic) :is(.viewChoice,.orbit),.atlas:not(.raised) .orbit{display
 }
 
 .playIcon{display:inline-block;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+
+.geographic .startRow{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:9px 0 5px}
+.geographic .startRow label{margin:0}
+#locate{gap:6px;padding:7px 11px;background:#eaf2ff;color:#1252bf;border-radius:18px;font-size:13px;min-height:33px}
+#locate svg{width:16px;height:16px}
+#locate:hover{background:#dceaff}
+#locate[aria-pressed=true]{background:#165ed8;color:white}
+#gpsInfo:not(:empty){margin-top:7px;color:#8c4b08;font-size:12.5px;line-height:1.45}
+#gpsInfo.live:not(:empty){color:#1354bd;font-variant-numeric:tabular-nums}
+#gpsInfo.live:before{content:'';display:inline-block;background:#166bf5;border-radius:50%;width:8px;height:8px;margin:0 7px 1px 3px;box-shadow:0 0 0 3px #daecff}
+body:not(.geographic) #locate,body:not(.geographic) #gpsInfo{display:none}
+@media(max-width:900px){.geographic .startRow{margin:3px 0}#locate{font-size:12px;padding:6px 9px}}

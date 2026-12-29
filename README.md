@@ -20,6 +20,14 @@ Le fichier `data/kenitra.json` est un extrait transformé de la [base OpenStreet
 
 `web/geo.js` projette les repères sur les segments les plus proches de la composante principale des voies retenues. Il exécute Dijkstra dans le navigateur sur ces voies dans les deux sens, même en mode local. Les rues, dessertes et chemins sont issus des données cartographiques. Les accès explicitement privés ou interdits aux piétons sont exclus du routage selon leurs attributs. Les pointillés violets aux extrémités représentent des raccordements estimés en ligne droite, inclus dans la distance. Les accès réels, traversées et entrées restent à vérifier sur place. Les équipements et services du modèle RDF sont pédagogiques. La cantine est associée à la maison de l’étudiant pour les repas uniquement.
 
+## Suivi de position
+
+Dans **Carte**, toucher **Ma position** sur GitHub Pages en HTTPS ou sur localhost. Autoriser la localisation précise du navigateur. Le point bleu et son cercle indiquent la position et la précision estimées en 2D et 3D. À chaque mesure exploitable, le navigateur raccorde ce départ temporaire au réseau et recalcule la distance et la durée estimées. Le rythme des mesures dépend de l’appareil. Garder la page ouverte au premier plan.
+
+Le trajet est suspendu si la position sort de l’emprise, se trouve à plus de 120 m des voies retenues, dépasse 100 m d’incertitude ou date d’au moins une minute. Un choix manuel permet toujours de préparer un trajet à distance. Les accès restent approximatifs.
+
+**Arrêter le suivi**, choisir un autre départ, réinitialiser ou quitter la carte coupe le suivi. CampusBot n’enregistre aucun historique de localisation et ne transmet aucune position GPS. Pendant le suivi, le lien externe ouvre uniquement la destination. La visite animée est réservée aux départs manuels.
+
 ## Démonstration en une minute
 
 Ouvrir **Démo** ou **Graphe** pour retrouver les valeurs de la présentation. Ces deux onglets partagent un scénario distinct. Les fermetures et la désactivation de l’imprimante s’appliquent uniquement à ce scénario.

@@ -1,134 +1,136 @@
-const $=id=>document.getElementById(id);
-const glyphs={
-  info:'M12 11v6m0-10v.2 M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
-  sliders:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
-  undo:'M3 4v6h6M3 10a9 9 0 1 1 2 9',
-  target:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 1v4m0 14v4M1 12h4m14 0h4m-8 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
-  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
-  down:'M6 9l6 6 6-6', right:'M9 6l6 6-6 6', go:'M3 11 21 3l-8 18-2-8Z M11 13 21 3',
-  plan:'M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15m6-12v15',
-  block:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M5 5l14 14',
-  fit:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
-  nodes:'M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0m14 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10 8l-4 7m8-7 4 7M8 18h8',
-  walk:'M15 4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0M5 12l2-4 5-1 3 5 4 1m-7-6-2 7 5 3 1 5m-6-8-2 5-4 3'
-};
-const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="${glyphs[k]}"/></svg>`;
-document.querySelectorAll('i[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i));
-const metres=m=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(m)+' m';
-const modal=$('modal');
-function openBox(title,html) {
-  $('title').textContent=title;$('body').innerHTML=html;modal.showModal();modal.scrollTop=0;
+*{box-sizing:border-box}
+:root{--ink:#192240;--violet:#5940e8;--muted:#596885;--border:#dfe4ee;--green:#008260}
+body{margin:0;background:#f5f6fb;color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button,nav,header,.line,.brand,.float,.switch,.legend,.legend span,.zoom,.metric,.way,.row{display:flex;align-items:center}
+button{justify-content:center;gap:9px;font-weight:600;border-radius:12px;padding:11px 16px;font-size:14px;transition:background .15s}
+button:hover{background:#eeeaff;color:#4930c9}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #9475ff;outline-offset:2px}
+i{display:inline-flex;color:inherit;flex:none}
+i svg{width:19px;height:19px}
+header{background:white;border-bottom:1px solid var(--border);padding:0 3.3vw;height:80px;gap:24px}
+.brand{font-size:27px;letter-spacing:-1.4px;font-weight:800}
+.brand svg{margin-right:9px;width:37px}
+.brand span{color:var(--violet)}
+.uni{border-left:1px solid var(--border);padding-left:25px;line-height:1.3;font-size:14px}
+.uni small{display:block;font-size:12px;margin-top:3px;color:var(--muted)}
+nav{margin-left:auto;gap:10px}
+#settings,#explain{background:#f0edff;color:#5037d4}
+#settings:hover,#explain:hover{background:#e3deff}
+#count:empty{display:none}
+#count{border-radius:20px;color:white;background:#5440d2;padding:0 6px}
+main,footer{max-width:1800px;margin:auto;padding:24px 2.4vw 0}
+main{display:grid;grid-template-columns:clamp(350px,28vw,420px) minmax(0,1fr);gap:22px;min-height:calc(100svh - 129px)}
+aside,.atlas{border:1px solid #e0e4ee;box-shadow:0 3px 12px #1d245406;border-radius:22px;overflow:hidden}
+aside{background:white;display:flex;flex-direction:column}
+.form,.result{padding:clamp(20px,1.8vw,30px)}
+.line,.float,footer,.row{justify-content:space-between}
+h1,h2,h3,p{margin:0}
+h1{font-size:25px;letter-spacing:-.9px}
+h2{font-size:22px;letter-spacing:-.5px}
+h3{font-size:17px;margin:20px 0 6px}
+.square{width:36px;height:36px;font-size:26px;color:var(--muted);padding:0;background:#f5f6fb}
+label{display:block;font-size:13px;font-weight:600;color:#46516e;margin:17px 0 6px}
+.input{position:relative;display:flex;align-items:center}
+.input i{position:absolute;pointer-events:none;left:14px;color:var(--violet)}
+.input i:last-child{left:auto;right:10px;color:var(--muted)}
+select{min-width:0;width:100%;appearance:none;border:1px solid #d8deea;border-radius:12px;padding:0 33px 0 40px;height:49px;background:white;font-size:14px;font-weight:500;text-overflow:ellipsis}
+select:hover{border-color:#9a8ceb}
+.primary{width:100%;margin-top:21px;background:var(--violet);color:white;padding:14px;font-size:15px;box-shadow:0 4px 9px #4f30de21}
+.primary:hover{background:#4630c6;color:white}
+.result{border-top:1px solid #e6e9f1;flex:1;display:flex;flex-direction:column;gap:19px}
+#answer{flex:1}
+.eyebrow{font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1.5px;color:#687594;display:block;margin-bottom:6px}
+.metric{gap:13px;margin-bottom:18px}
+.metric strong{font-size:31px;letter-spacing:-1.2px;line-height:1.25}
+.badge{border-radius:18px;background:#e4f7ef;color:#00775c;padding:5px 10px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:5px}
+.badge svg{width:16px;height:16px}
+.way{gap:14px;font-weight:600;font-size:14px;line-height:1.25}
+.way:before{content:"";border:3px solid var(--violet);border-radius:100%;width:8px;height:8px;flex:none;background:white}
+.way:last-child:before{background:#00a67b;border-color:#00a67b;box-shadow:inset 0 0 0 2px white,0 0 0 1px #00a67b}
+.leg{border-left:2px dashed #bab1e9;margin:3px 0 3px 6px;padding:4px 0 4px 19px;color:#64718c;font-size:12px}
+#explain{width:100%;font-size:13px;padding:13px}
+#explain i:last-child{margin-left:auto}
+.atlas{position:relative;background:#e1f1e5;min-height:590px;isolation:isolate}
+.atlas.net{background:#eff1fb}
+#surface{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center}
+#map{width:100%;height:100%;user-select:none;touch-action:none;cursor:grab;overflow:visible}
+#map:active{cursor:grabbing}
+#map text{font-family:"Segoe UI",Arial,sans-serif;pointer-events:none;font-weight:650;letter-spacing:-.2px}
+#map .place text{pointer-events:all}
+.place,.edge{cursor:pointer}
+.place:hover .dot,.place:focus .dot{stroke:#5537ef;stroke-width:5px}
+.edge:hover .track{stroke:#9582ff}
+.float{position:absolute;z-index:2;left:19px;right:19px;pointer-events:none}
+.top{top:18px}
+.bottom{bottom:18px}
+.float>*{background:white;pointer-events:auto;box-shadow:0 2px 10px #24395017,0 1px 3px #1a305112;border-radius:13px}
+.switch,.zoom{padding:4px}
+.switch button,.zoom button,#shortcut{font-size:13px;padding:9px 14px;gap:6px}
+.switch button[aria-pressed=true]{background:#ebe8ff;color:#5136cf;border-radius:9px}
+#shortcut{padding:12px 16px}
+#shortcut i{color:#db5e4f}
+#shortcut[aria-pressed=true]{background:#ffede7;color:#aa3c21}
+.zoom button{height:34px;width:36px;font-size:22px;font-weight:400;padding:0}
+.legend{padding:12px 16px;gap:16px;font-size:12px;font-weight:600}
+.legend span{gap:7px}
+.legend em{display:block;background:#5c3cf1;width:19px;height:4px;border-radius:10px}
+.legend span+span em{width:10px;height:10px;background:#00a67b}
+.legend span:last-child em{background:white;border:2px dashed #8392a9}
+footer{display:flex;font-size:12px;color:var(--muted);padding-top:15px;padding-bottom:15px}
+dialog{border:0;width:min(530px,94vw);border-radius:20px;max-height:86svh;color:inherit;padding:25px;box-shadow:0 20px 80px #111a4d38}
+dialog::backdrop{background:#151c405e;backdrop-filter:blur(3px)}
+p{color:var(--muted);margin:9px 0;line-height:1.6}
+pre{background:#182141;color:#f4f3ff;padding:17px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.65}
+dialog .row{border-bottom:1px solid #e8ebf3;gap:16px;padding:12px 0;margin:0;font-size:14px}
+input[type=checkbox]{accent-color:var(--violet);width:19px;height:19px;flex:none}
+dialog small{color:var(--muted)}
+summary{cursor:pointer;font-weight:600;color:var(--violet)}
+@media(max-height:830px) and (min-width:901px){
+ header{height:66px}
+ main{padding-top:15px;min-height:calc(100svh - 110px)}
+ .form,.result{padding:17px 22px}
+ .primary{margin-top:15px;padding:12px}
+ label{margin-top:11px}
+ select{height:44px}
+ .metric{margin-bottom:13px}
+ .leg{padding-block:2px}
+ .result{gap:14px}
 }
-$('close').onclick=()=>modal.close();
-async function run(){
-  const data=window.CAMPUS||await fetch('/api/catalogue').then(r=>r.json());
-  const {carte,besoins}=data, places=Object.fromEntries(carte.lieux.map(n=>[n.id,n]));
-  const name=k=>places[k].nom;
-  const edge=(a,b)=>carte.passages.find(e=>(e.de===a&&e.vers===b)||(e.de===b&&e.vers===a));
-  const start=$('start'),need=$('need'),closed=new Set();
-  for(const p of carte.lieux)start.add(new Option(p.nom,p.id));
-  start.value="universite";
-  for(const [key,b] of Object.entries(besoins))need.add(new Option(b.nom,key));
-  let printer=true,net=false,seq=0,current=null;
-  const paint=()=>{if(current)renderPlan(carte,places,current.rep,current.req,net)};
-  function switchView(v) {
-    net=v;
-    $('draw').setAttribute('aria-pressed',!v);
-    $('graph').setAttribute('aria-pressed',v);paint();
-  }
-  function directions(rep) {
-    if(!rep.candidats.length) return '<h2>Aucun lieu compatible</h2><p>L’imprimante des sciences est désactivée. Réactivez-la dans Simulation ou choisissez un autre besoin.</p>';
-    if(!rep.destination) return '<h2>Aucun trajet possible</h2><p>Des lieux répondent au besoin, mais aucun passage ouvert ne permet de les rejoindre depuis ce départ.</p>';
-    const steps=rep.etapes.map((p,i)=>
-      (i?`<div class="leg">${metres(edge(rep.etapes[i-1],p).m)}</div>`:'')+`<div class="way">${name(p)}</div>`).join('');
-    return `<span class="eyebrow">${rep.distance?'Trajet le plus court':'Vous êtes déjà sur place'}</span>
-    <div class="metric"><strong>${metres(rep.distance)}</strong><span class="badge"><i>${icon('walk')}</i>${Math.ceil(rep.distance/80)} min</span></div><div>${steps}</div>`;
-  }
-  async function update(recenter=true){
-    const id=++seq;
-    const req={depart:start.value,besoin:need.value,passages_fermes:[...closed],imprimante:printer};
-    const altered=closed.size+Number(!printer);
-    $('count').textContent=altered||'';
-    $('shortcut').querySelector('span').textContent=closed.has('e02')?'Rouvrir e02':'Fermer e02';
-    $('shortcut').setAttribute('aria-pressed',closed.has('e02'));
-    $('explain').disabled=true;
-    try {
-      let rep;
-      if(window.CAMPUS) rep=statique(data,req);
-      else {
-        const r=await fetch('/api/itineraire',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(req)});
-        if(!r.ok)throw new Error('API');
-        rep=await r.json();rep.mode='Calcul en direct avec Python et RDFLib';
-      }
-      if(id!==seq)return;
-      current={rep,req};
-      $('answer').innerHTML=directions(rep);$('explain').disabled=false;
-      paint();
-      if(recenter)focusMap(rep.etapes.length?rep.etapes:[req.depart],places);
-    } catch(err) {
-      if(id!==seq)return;
-      current=null;map.innerHTML='';$('answer').textContent='Calcul indisponible. Vérifiez le serveur local et réessayez.';console.error(err);
-    }
-  }
-  function toggle(id){if(closed.has(id)) closed.delete(id);else closed.add(id);return update(false)}
-  start.onchange=need.onchange=()=>update();
-  $('go').onclick=async()=>{
-    await update();
-    if(innerWidth<=900) frame.scrollIntoView({behavior:'smooth',block:'start'});
-    else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-      $('answer').animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:350});
-  };
-  $('reset').onclick=()=>{start.value='universite';need.selectedIndex=0;printer=true;closed.clear();switchView(false);update()};
-  $('draw').onclick=()=>switchView(false);
-  $('graph').onclick=()=>switchView(true);
-  $('shortcut').onclick=()=>toggle('e02');
-  map.onclick=e=>{
-    if(prevent)return;
-    const node=e.target.closest('[data-place]'), link=e.target.closest('[data-edge]');
-    if(node){start.value=node.dataset.place;update()}
-    else if(link)toggle(link.dataset.edge);
-  };
-  $('explain').onclick=()=>{
-    if(!current)return;
-    const {rep,req}=current;
-    const b=besoins[req.besoin];
-    const parts=rep.etapes.slice(1).map((p,i)=>edge(rep.etapes[i],p));
-    openBox('Comprendre le calcul',`
-      <h3>1. Filtrer les lieux avec SPARQL</h3>
-      <p>${b.nom}. La requête porte sur le graphe RDF du campus.</p><pre id="query"></pre>
-      <b>${rep.candidats.length} lieu${rep.candidats.length===1?'':'x'} compatible${rep.candidats.length===1?'':'s'}</b>
-      <p>${rep.candidats.map(name).join(' · ')||'Aucun résultat'}</p>
-      ${req.besoin==='laboratoire_avec_imprimante'?'<p>Le laboratoire de chimie ne déclare aucune imprimante. '+(printer?'Celui des sciences déclare Imprimante1.':'L’imprimante des sciences est désactivée.')+'</p>':''}
-      <details><summary>Voir les faits RDF</summary><pre id="facts"></pre></details>
-      <h3>2. Chercher le plus court chemin</h3>
-      <p>Dijkstra explore les lieux par distance croissante depuis le départ. Il s’arrête au premier candidat atteint à coût minimal.</p>
-      ${closed.size?'<p>Passages exclus dans les deux sens · '+[...closed].join(', ')+'</p>':''}
-      ${parts.map(p=>`<div class="row"><span>${p.id} · ${places[p.de].court} ↔ ${places[p.vers].court}</span><b>${p.m.toLocaleString('fr-FR')} m</b></div>`).join('')}
-      <p>${rep.destination?name(rep.destination)+' · '+metres(rep.distance)+'. Le total est arrondi après la somme. Temps à pied estimé à 80 m/min.':rep.candidats.length?'Aucun candidat accessible.':'Aucun lieu à rejoindre.'}</p>
-      <small>${rep.mode} · Données pédagogiques</small>`);
-    $('query').textContent=b.sparql;
-    const subjects = ['imprimer','laboratoire_avec_imprimante'].includes(req.besoin)
-      ? ['chimie','sciences','Imprimante1'] : rep.candidats;
-    $('facts').textContent=subjects.flatMap(k=>data.faits[k])
-      .filter(line=>req.imprimante||!line.includes(':contient :Imprimante1')).join('\n');
-  };
-  $('settings').onclick=()=>{
-    openBox('Simulation',`<p>Modifiez les conditions du campus. Le trajet se recalcule automatiquement.</p>
-    <label class="row">Imprimante des sciences disponible<input type="checkbox" id="printer" ${printer?'checked':''}></label>
-    <h3>Passages fermés</h3><p>Cochez les liaisons à exclure dans les deux sens.</p><button class="primary" id="done">Afficher le résultat</button>
-    ${[...carte.passages].sort((a,b)=>a.id.localeCompare(b.id)).map(p=>`<label class="row">${p.id} · ${places[p.de].court} ↔ ${places[p.vers].court}<input type="checkbox" value="${p.id}" ${closed.has(p.id)?'checked':''}></label>`).join('')}`);
-    $('printer').onchange=e=>{printer=e.target.checked;update()};
-    $('body').querySelectorAll('input[value]').forEach(el=>el.onchange=()=>toggle(el.value));
-    $('done').onclick=()=>modal.close();
-  };
-  $('about').onclick=()=>openBox('CampusBot',`
-   <p>Université Ibn Tofaïl · Kénitra<br>Master ISI · Web sémantique · 2026–2027</p>
-   <h3>Explorer le plan</h3><p>Choisissez un lieu de départ et un besoin. Touchez un bâtiment pour changer de départ, ou un passage pour le fermer et le rouvrir. Utilisez + et − pour zoomer et faites glisser le plan.</p>
-   <h3>Reproduire la démonstration</h3><p>Réinitialisez l’itinéraire. Fermez e02 entre Doctorat et Sciences pour comparer les deux chemins. Dans Simulation, désactivez ensuite l’imprimante et observez le résultat SPARQL.</p>
-   <h3>Portée du modèle</h3><p>24 lieux, 32 liaisons et 12 besoins. Les quatre lieux en pointillés restent sans liaison. Le plan est fictif. Cinq distances reproduisent l’exemple de la soutenance, les autres sont simulées. Ce prototype ne fournit pas de guidage réel.</p>
-   <h3>Équipe</h3><p>Mohamed Laaribi · Achraf Elmzougui<br>Hiba Sarhri · Naita Arrgaibi</p>`);
-  await update();
+@media(max-width:900px){
+ header{height:64px;padding:0 14px;gap:6px}
+ .brand{font-size:21px}
+ .brand svg{width:29px;margin-right:4px}
+ .uni{display:none}
+ nav{gap:4px}
+ nav button{padding:9px;font-size:12px;gap:5px}
+ #about{font-size:0;gap:0}
+ body{background:white}
+ aside{display:contents}
+ .form{padding:16px 16px 13px}
+ .form h1{font-size:20px}
+ .form .square{width:31px;height:31px}
+ label{margin:6px 0 3px}
+ select{height:42px;font-size:15px}
+ .primary{margin-top:12px;padding:11px}
+ .atlas{margin:0 10px;min-height:0;height:clamp(380px,65vw,580px);border-radius:16px}
+ .result{position:relative;border:0;padding:18px;order:3}
+ main{display:flex;flex-direction:column;gap:0;min-height:0;padding:0}
+ .float{left:9px;right:9px}
+ .top{top:9px}.bottom{bottom:9px}
+ .switch button,#shortcut{padding:7px 9px;font-size:12px}
+ .zoom button{width:30px;height:30px}
+ .float i svg{width:16px;height:16px}
+ .legend{gap:8px;font-size:10px;padding:9px}
+ .legend span{gap:4px}.legend em{width:12px}
+ footer{padding:0 14px 20px;flex-wrap:wrap;font-size:11px;gap:5px}
+ .metric{margin-bottom:14px}
 }
-run().catch(err=>{$('answer').textContent='Ouvrez docs/index.html ou démarrez le serveur Python.';console.error(err)});
-
-summary{cursor:pointer;font-weight:600;color:var(--violet)}#map .place text{pointer-events:all}
+@media(max-width:380px){
+ .legend span:last-child{display:none}
+ nav button{padding:7px}
+ .switch button{gap:4px}
+ #shortcut i{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

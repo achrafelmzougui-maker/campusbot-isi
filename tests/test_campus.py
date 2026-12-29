@@ -9,6 +9,16 @@ from moteur import NS
 CLE = "laboratoire_avec_imprimante"
 
 class CampusTest(unittest.TestCase):
+    def test_styles_integres(self):
+        html = (BASE / "docs/index.html").read_text(encoding="utf8")
+        css = (BASE / "web/ui.css").read_text(encoding="utf8")
+        self.assertIn("<style>" + css + "</style>", html)
+        self.assertNotIn("document.getElementById", css)
+        self.assertIn("i svg{width:19px;height:19px}", css)
+        self.assertIn("@media(max-width:900px)", css)
+        self.assertIn("display:grid", css)
+        self.assertIn('width="19" height="19"', html)
+
     def test_structure(self):
         self.assertEqual((len(LIEUX), len(PASSAGES), len(BESOINS)), (24,32,12))
         self.assertEqual({str(s).removeprefix(str(NS)) for s in charger().subjects(RDF.type, NS.Lieu)}, LIEUX)

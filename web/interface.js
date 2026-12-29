@@ -12,7 +12,7 @@ const glyphs={
   nodes:'M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0m14 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10 8l-4 7m8-7 4 7M8 18h8',
   walk:'M15 4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0M5 12l2-4 5-1 3 5 4 1m-7-6-2 7 5 3 1 5m-6-8-2 5-4 3'
 };
-const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="${glyphs[k]}"/></svg>`;
+const icon=k=>`<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="${glyphs[k]}"/></svg>`;
 document.querySelectorAll('i[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i));
 const metres=m=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(m)+' m';
 const modal=$('modal');
